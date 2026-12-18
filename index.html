@@ -539,18 +539,7 @@ fbq('track', 'PageView');
     Every week, get the sharpest AI tools, automation workflows, and growth tactics — distilled into one 5-minute read. Built for solo founders who want leverage, not homework.
   </p>
   
-  <div id="form-1" class="form-card">
-    <div class="capture-form">
-      <input type="email" id="email-1" placeholder="Enter your email" required>
-      <button onclick="handleSubmit('form-1', 'email-1')">Subscribe — It's Free</button>
-    </div>
-    <p class="trust-line">Join <span>free</span> · 5-min read · Unsubscribe anytime</p>
-  </div>
-  <div id="success-1" class="success-message">
-    <div class="check">✓</div>
-    <h3>You're in.</h3>
-    <p>Check your inbox — your first drop is on the way.</p>
-  </div>
+  <p class="trust-line"><a href="/guides" style="color:#5BA0E9">Read the guides &rarr;</a></p>
 </section>
 
 <section class="features">
@@ -614,17 +603,7 @@ fbq('track', 'PageView');
 <section class="bottom-cta">
   <h2>Stop scrolling. Start building.</h2>
   <p>One email per week. The best AI plays for founders who want more clients and less busywork.</p>
-  <div id="form-2">
-    <div class="capture-form">
-      <input type="email" id="email-2" placeholder="Enter your email" required>
-      <button onclick="handleSubmit('form-2', 'email-2')">Get The Drop — Free</button>
-    </div>
-  </div>
-  <div id="success-2" class="success-message">
-    <div class="check">✓</div>
-    <h3>You're in.</h3>
-    <p>Check your inbox — your first drop is on the way.</p>
-  </div>
+  <p class="trust-line"><a href="/free-tools" style="color:#5BA0E9">Try the free tools &rarr;</a></p>
 </section>
 
 <div id="site-footer" style="border-top:2px solid #333 !important;padding:60px 20px !important;text-align:center !important;background:#0a0a0f !important;position:relative !important;z-index:9999 !important;display:block !important;">
@@ -641,47 +620,6 @@ fbq('track', 'PageView');
 </div>
 
 <script>
-  // Form submission handler
-  // Replace GHL_WEBHOOK_URL with your actual GHL webhook endpoint
-  const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/73JctoYNF5rEgo4S5PU0/webhook-trigger/d8dc5980-71a0-45bf-9efc-55cc41b1a976';
-
-  async function handleSubmit(formId, inputId) {
-    const email = document.getElementById(inputId).value.trim();
-    
-    if (!email || !email.includes('@')) {
-      document.getElementById(inputId).style.borderColor = '#ff4444';
-      setTimeout(() => {
-        document.getElementById(inputId).style.borderColor = '';
-      }, 2000);
-      return;
-    }
-
-    const button = document.querySelector(`#${formId} button`);
-    const originalText = button.textContent;
-    button.textContent = 'Joining...';
-    button.disabled = true;
-
-    try {
-      // Send to GHL webhook
-      await fetch(GHL_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          source: 'thefounderdrop-landing',
-          tag: 'founder-drop'
-        })
-      });
-    } catch (e) {
-      // Even if webhook fails, show success (email might still process)
-      console.log('Webhook send attempted');
-    }
-
-    // Show success
-    document.getElementById(formId).style.display = 'none';
-    document.getElementById(formId.replace('form', 'success')).style.display = 'block';
-  }
-
   // Intersection observer for scroll animations
   const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
   const observer = new IntersectionObserver((entries) => {

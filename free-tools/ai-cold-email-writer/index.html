@@ -535,16 +535,7 @@
                 </div>
                 <div class="email-output" id="email-output"></div>
                 
-                <!-- Lead Capture -->
-                <div class="lead-capture">
-                    <h3>🎁 Want the Full Cold Email Playbook?</h3>
-                    <p>Get our complete guide: 15 proven templates, follow-up sequences, and subject line formulas that get replies.</p>
-                    <form class="lead-capture-form" id="lead-form">
-                        <input type="email" id="lead-email" placeholder="Your email" required>
-                        <button type="submit">Get Free Playbook</button>
-                    </form>
-                    <p class="lead-success" id="lead-success">✓ Check your inbox! The playbook is on its way.</p>
-                </div>
+                
                 
                 <!-- Affiliate CTA -->
                 <div class="affiliate-cta">
@@ -760,7 +751,6 @@ Open to a quick chat this week?
         const emailOutput = document.getElementById('email-output');
         const copyBtn = document.getElementById('copy-btn');
         const versionBtns = document.querySelectorAll('.version-btn');
-        const leadForm = document.getElementById('lead-form');
         
         let currentEmails = [];
         let currentVersion = 0;
@@ -825,36 +815,6 @@ Open to a quick chat this week?
             }
         });
 
-        // Lead Capture Form
-        leadForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('lead-email').value;
-            const webhookUrl = 'https://services.leadconnectorhq.com/hooks/73JctoYNF5rEgo4S5PU0/webhook-trigger/d5fec5f2-ff46-43de-810d-a335b22ffd2a';
-            
-            try {
-                await fetch(webhookUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    mode: 'no-cors',
-                    body: JSON.stringify({ email })
-                });
-            } catch (err) {
-                console.log('Webhook sent (no-cors mode)');
-            }
-            
-            // Show success regardless (no-cors doesn't return response)
-            leadForm.classList.add('hidden');
-            document.getElementById('lead-success').classList.add('visible');
-            
-            // Track event if gtag exists
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'lead_capture', {
-                    event_category: 'free_tool',
-                    event_label: 'cold_email_writer'
-                });
-            }
-        });
     </script>
 </body>
 </html>
